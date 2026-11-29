@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #202124; }
+      .sub { font-size: 13px; fill: #5f6368; }
+      .week { font-size: 12px; font-weight: 600; fill: #ffffff; letter-spacing: .5px; }
+      .stage { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .item { font-size: 13px; fill: #202124; }
+      .tf { font-size: 12px; fill: #202124; }
+      .tfh { font-size: 11px; font-weight: 700; fill: #5c4ee5; letter-spacing: .5px; }
+      .aws { font-size: 12px; fill: #b45309; }
+      .awsh { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: .5px; }
+      .loop { font-size: 13px; font-weight: 600; fill: #202124; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="560" fill="#ffffff"/>
+
+  <text x="20" y="38" class="title">GCP w 4–5 tygodni — roadmapa dla osoby z AWS</text>
+  <text x="20" y="60" class="sub">Każdy etap kończysz kawałkiem infry w Terraformie, a nowe usługi od razu tłumaczysz na odpowiedniki z AWS.</text>
+
+  <!-- arrows between stages -->
+  <g stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="242" y1="110" x2="258" y2="110"/>
+    <line x1="482" y1="110" x2="498" y2="110"/>
+    <line x1="722" y1="110" x2="738" y2="110"/>
+    <line x1="962" y1="110" x2="978" y2="110"/>
+  </g>
+
+  <!-- Stage 1 -->
+  <g transform="translate(20,80)">
+    <rect width="220" height="360" rx="10" fill="#f8f9fa" stroke="#dadce0"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h200 a10,10 0 0 1 10,10 v50 h-220 z" fill="#1a73e8"/>
+    <text x="14" y="22" class="week">TYDZIEŃ 1</text>
+    <text x="14" y="46" class="stage">Fundamenty</text>
+    <text x="14" y="88" class="item">• Organization / Folder / Project</text>
+    <text x="14" y="110" class="item">• IAM, role, dziedziczenie</text>
+    <text x="14" y="132" class="item">• Service Accounts</text>
+    <text x="14" y="154" class="item">• Impersonation SA</text>
+    <text x="14" y="176" class="item">• gcloud configurations</text>
+    <text x="14" y="198" class="item">• Billing + budżety/alerty</text>
+    <rect x="10" y="226" width="200" height="62" rx="6" fill="#efedff"/>
+    <text x="20" y="244" class="tfh">TERRAFORM</text>
+    <text x="20" y="262" class="tf">Projekt, state w GCS,</text>
+    <text x="20" y="278" class="tf">włączanie API, SA + IAM</text>
+    <text x="14" y="314" class="awsh">AWS ≈</text>
+    <text x="14" y="332" class="aws">Organizations, IAM roles,</text>
+    <text x="14" y="348" class="aws">assume role, --profile</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(260,80)">
+    <rect width="220" height="360" rx="10" fill="#f8f9fa" stroke="#dadce0"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h200 a10,10 0 0 1 10,10 v50 h-220 z" fill="#188038"/>
+    <text x="14" y="22" class="week">TYDZIEŃ 2</text>
+    <text x="14" y="46" class="stage">Sieć</text>
+    <text x="14" y="88" class="item">• VPC globalny, subnety reg.</text>
+    <text x="14" y="110" class="item">• Firewall rules (tagi / SA)</text>
+    <text x="14" y="132" class="item">• Cloud Router + Cloud NAT</text>
+    <text x="14" y="154" class="item">• Private Google Access</text>
+    <text x="14" y="176" class="item">• Load Balancing (global/reg.)</text>
+    <text x="14" y="198" class="item">• Cloud DNS, Shared VPC</text>
+    <rect x="10" y="226" width="200" height="62" rx="6" fill="#efedff"/>
+    <text x="20" y="244" class="tfh">TERRAFORM</text>
+    <text x="20" y="262" class="tf">VPC + subnety + NAT</text>
+    <text x="20" y="278" class="tf">+ firewall, VM bez publ. IP</text>
+    <text x="14" y="314" class="awsh">AWS ≈</text>
+    <text x="14" y="332" class="aws">VPC, NAT GW, SG/NACL,</text>
+    <text x="14" y="348" class="aws">ALB/NLB, Route 53, TGW</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(500,80)">
+    <rect width="220" height="360" rx="10" fill="#f8f9fa" stroke="#dadce0"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h200 a10,10 0 0 1 10,10 v50 h-220 z" fill="#e37400"/>
+    <text x="14" y="22" class="week">TYDZIEŃ 3</text>
+    <text x="14" y="46" class="stage">Compute i kontenery</text>
+    <text x="14" y="88" class="item">• Compute Engine, MIG</text>
+    <text x="14" y="110" class="item">• Spot VM</text>
+    <text x="14" y="132" class="item">• Artifact Registry</text>
+    <text x="14" y="154" class="item">• Cloud Run</text>
+    <text x="14" y="176" class="item">• GKE (Autopilot / Standard)</text>
+    <text x="14" y="198" class="item">• Workload Identity</text>
+    <rect x="10" y="226" width="200" height="62" rx="6" fill="#efedff"/>
+    <text x="20" y="244" class="tfh">TERRAFORM</text>
+    <text x="20" y="262" class="tf">Cloud Run za LB +</text>
+    <text x="20" y="278" class="tf">GKE z Workload Identity</text>
+    <text x="14" y="314" class="awsh">AWS ≈</text>
+    <text x="14" y="332" class="aws">EC2/ASG, ECR, Fargate,</text>
+    <text x="14" y="348" class="aws">Lambda, EKS + IRSA</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(740,80)">
+    <rect width="220" height="360" rx="10" fill="#f8f9fa" stroke="#dadce0"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h200 a10,10 0 0 1 10,10 v50 h-220 z" fill="#d93025"/>
+    <text x="14" y="22" class="week">TYDZIEŃ 4</text>
+    <text x="14" y="46" class="stage">Dane i sekrety</text>
+    <text x="14" y="88" class="item">• Cloud SQL (private IP, PSA)</text>
+    <text x="14" y="110" class="item">• Cloud Storage</text>
+    <text x="14" y="132" class="item">• Pub/Sub</text>
+    <text x="14" y="154" class="item">• Secret Manager</text>
+    <text x="14" y="176" class="item">• Cloud KMS</text>
+    <text x="14" y="198" class="item">• Cloud Armor</text>
+    <rect x="10" y="226" width="200" height="62" rx="6" fill="#efedff"/>
+    <text x="20" y="244" class="tfh">TERRAFORM</text>
+    <text x="20" y="262" class="tf">Cloud SQL + Cloud Run</text>
+    <text x="20" y="278" class="tf">z sekretem, bucket z CMEK</text>
+    <text x="14" y="314" class="awsh">AWS ≈</text>
+    <text x="14" y="332" class="aws">RDS, S3, SQS/SNS,</text>
+    <text x="14" y="348" class="aws">Secrets Manager, KMS, WAF</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(980,80)">
+    <rect width="220" height="360" rx="10" fill="#f8f9fa" stroke="#dadce0"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h200 a10,10 0 0 1 10,10 v50 h-220 z" fill="#9334e6"/>
+    <text x="14" y="22" class="week">TYDZIEŃ 5</text>
+    <text x="14" y="46" class="stage">Ops, CI/CD, capstone</text>
+    <text x="14" y="88" class="item">• Cloud Monitoring / Logging</text>
+    <text x="14" y="110" class="item">• Cloud Audit Logs</text>
+    <text x="14" y="132" class="item">• Workload Identity Fed.</text>
+    <text x="14" y="154" class="item">• GitHub Actions → GCP</text>
+    <text x="14" y="176" class="item">• Capstone: całość od zera</text>
+    <text x="14" y="198" class="item">• Powtórka różnic AWS/GCP</text>
+    <rect x="10" y="226" width="200" height="62" rx="6" fill="#efedff"/>
+    <text x="20" y="244" class="tfh">TERRAFORM</text>
+    <text x="20" y="262" class="tf">Pipeline plan/apply bez</text>
+    <text x="20" y="278" class="tf">kluczy SA, alerty, dashboard</text>
+    <text x="14" y="314" class="awsh">AWS ≈</text>
+    <text x="14" y="332" class="aws">CloudWatch, CloudTrail,</text>
+    <text x="14" y="348" class="aws">OIDC provider dla CI</text>
+  </g>
+
+  <!-- Method loop -->
+  <g transform="translate(20,465)">
+    <text x="0" y="0" class="sub" font-weight="600">Metoda na każdy etap:</text>
+    <rect x="0" y="14" width="250" height="40" rx="20" fill="#e8f0fe" stroke="#1a73e8"/>
+    <text x="125" y="39" class="loop" text-anchor="middle">1. Klikasz w konsoli (opcje)</text>
+    <rect x="300" y="14" width="250" height="40" rx="20" fill="#efedff" stroke="#5c4ee5"/>
+    <text x="425" y="39" class="loop" text-anchor="middle">2. To samo w Terraformie</text>
+    <rect x="600" y="14" width="250" height="40" rx="20" fill="#fce8e6" stroke="#d93025"/>
+    <text x="725" y="39" class="loop" text-anchor="middle">3. destroy + odtworzenie</text>
+    <rect x="900" y="14" width="300" height="40" rx="20" fill="#fef3e0" stroke="#b45309"/>
+    <text x="1050" y="39" class="loop" text-anchor="middle">4. Notatka: „w AWS było X, tu Y, bo…”</text>
+    <g stroke="#5f6368" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <line x1="252" y1="34" x2="296" y2="34"/>
+      <line x1="552" y1="34" x2="596" y2="34"/>
+      <line x1="852" y1="34" x2="896" y2="34"/>
+      <path d="M1050,56 v18 h-925 v-16"/>
+    </g>
+  </g>
+</svg>
