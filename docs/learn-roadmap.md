@@ -2,7 +2,7 @@
 
 4–5 tygodni. Każdy etap kończysz kawałkiem infry w Terraformie, a nowe usługi od razu tłumaczysz na odpowiedniki z AWS (patrz [gcp-aws-map.md](gcp-aws-map.md)).
 
-![Roadmapa GCP](learn-roadmap.svg)
+![Roadmapa GCP](assets/learn-roadmap.svg)
 
 ## Etapy
 
