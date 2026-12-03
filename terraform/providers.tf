@@ -8,9 +8,7 @@ terraform {
 }
 
 provider "google" {
-  project = "gcp-learning-manual"
+  project = "gcp-learning-iac"
   region  = "europe-central2"
   zone    = "europe-central2-b"
 }
-
-
