@@ -1,57 +1,51 @@
-resource "google_compute_instance" "rocky_euc2" {
-  name         = "rocky-waw-01"
-  machine_type = "e2-micro"
-  zone         = "europe-central2-a"
-  allow_stopping_for_update = true
-
-  boot_disk {
-    initialize_params {
-      image = "rocky-linux-cloud/rocky-linux-10-optimized-gcp"
-      size  = 20
-      type  = "pd-balanced"
+locals {
+  instances = {
+    prod-rocky-waw-01 = {
+      disk_size = 20,
+      region    = "europe-central2"
+      zone      = "europe-central2-a",
+      subnet    = "sn-net-eucentral2"
+      image     = "rocky-linux-cloud/rocky-linux-10-optimized-gcp",
+      ipv4_ip   = "10.10.0.10",
+      labels    = { env = "prod", os = "rocky10" }
     }
-  }
-
-  network_interface {
-    subnetwork = google_compute_subnetwork.europe_central2.id
-    network_ip = "10.10.0.10"
-  }
-
-  scheduling {
-    provisioning_model          = "SPOT"
-    preemptible                 = true
-    automatic_restart           = false
-    on_host_maintenance         = "TERMINATE"
-    instance_termination_action = "STOP"
-  }
-
-  metadata = {
-    enable-oslogin = "TRUE"
-  }
-
-  labels = {
-    env = "lab"
-    os  = "rocky10"
+    prod-ubuntu-bel-01 = {
+      disk_size = 10,
+      region    = "europe-west1"
+      zone      = "europe-west1-b",
+      subnet    = "sn-net-euwest1"
+      image     = "ubuntu-os-cloud/ubuntu-2604-lts-amd64",
+      ipv4_ip   = "10.20.0.10",
+      labels    = { env = "prod", os = "ubuntu26" }
+    }
+    prod-rocky-fra-01 = {
+      disk_size = 20,
+      region    = "europe-west3"
+      zone      = "europe-west3-c",
+      subnet    = "sn-net-euwest3"
+      image     = "rocky-linux-cloud/rocky-linux-10-optimized-gcp",
+      ipv4_ip   = "10.30.0.10",
+      labels    = { env = "prod", os = "rocky10" }
+    }
   }
 }
-
-resource "google_compute_instance" "ubuntu_bel1" {
-  name         = "ubuntu-bel-01"
-  machine_type = "e2-micro"
-  zone         = "europe-west1-b"
+resource "google_compute_instance" "this" {
+  for_each                  = local.instances
+  name                      = each.key
+  machine_type              = "e2-micro"
+  zone                      = each.value.zone
   allow_stopping_for_update = true
 
   boot_disk {
     initialize_params {
-      image = "ubuntu-os-cloud/ubuntu-2604-lts-amd64"
-      size  = 10
+      image = each.value.image
+      size  = each.value.disk_size
       type  = "pd-balanced"
     }
   }
-
   network_interface {
-    subnetwork = google_compute_subnetwork.europe_west1.id
-    network_ip = "10.20.0.10"
+    subnetwork = google_compute_subnetwork.this[each.value.subnet].id
+    network_ip = each.value.ipv4_ip
   }
 
   scheduling {
@@ -66,45 +60,5 @@ resource "google_compute_instance" "ubuntu_bel1" {
     enable-oslogin = "TRUE"
   }
 
-  labels = {
-    env = "lab"
-    os  = "ubuntu26"
-  }
-}
-
-resource "google_compute_instance" "rocky_euw3" {
-  name         = "rocky-fra-01"
-  machine_type = "e2-micro"
-  zone         = "europe-west3-c"
-  allow_stopping_for_update = true
-
-  boot_disk {
-    initialize_params {
-      image = "rocky-linux-cloud/rocky-linux-10-optimized-gcp"
-      size  = 20
-      type  = "pd-balanced"
-    }
-  }
-
-  network_interface {
-    subnetwork = google_compute_subnetwork.europe_west3.id
-    network_ip = "10.30.0.10"
-  }
-
-  scheduling {
-    provisioning_model          = "SPOT"
-    preemptible                 = true
-    automatic_restart           = false
-    on_host_maintenance         = "TERMINATE"
-    instance_termination_action = "STOP"
-  }
-
-  metadata = {
-    enable-oslogin = "TRUE"
-  }
-
-  labels = {
-    env = "lab"
-    os  = "rocky10"
-  }
+  labels = each.value.labels
 }

@@ -1,8 +1,11 @@
+locals {
+  env = "prod"
+}
 # https://registry.terraform.io/providers/hashicorp/google/latest/docs/
 terraform {
   required_providers {
     google = {
-      source = "hashicorp/google"
+      source  = "hashicorp/google"
       version = "6.8.0"
     }
   }
