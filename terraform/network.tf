@@ -14,7 +14,6 @@ locals {
     router-euwest1    = { region = "europe-west1", nat = "nat-euwest1" }
     router-euwest3    = { region = "europe-west3", nat = "nat-euwest3" }
   }
-
 }
 
 resource "google_compute_subnetwork" "this" {

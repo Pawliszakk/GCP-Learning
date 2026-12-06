@@ -29,6 +29,7 @@ locals {
     }
   }
 }
+
 resource "google_compute_instance" "this" {
   for_each                  = local.instances
   name                      = each.key
