@@ -7,6 +7,7 @@ locals {
       subnet    = "sn-net-eucentral2"
       image     = "rocky-linux-cloud/rocky-linux-10-optimized-gcp",
       ipv4_ip   = "10.10.0.10",
+      startup   = "startup-rocky.sh"
       labels    = { env = "prod", os = "rocky10" }
     }
     prod-ubuntu-bel-01 = {
@@ -16,6 +17,7 @@ locals {
       subnet    = "sn-net-euwest1"
       image     = "ubuntu-os-cloud/ubuntu-2604-lts-amd64",
       ipv4_ip   = "10.20.0.10",
+      startup   = "startup-ubuntu.sh"
       labels    = { env = "prod", os = "ubuntu26" }
     }
     prod-rocky-fra-01 = {
@@ -25,6 +27,7 @@ locals {
       subnet    = "sn-net-euwest3"
       image     = "rocky-linux-cloud/rocky-linux-10-optimized-gcp",
       ipv4_ip   = "10.30.0.10",
+      startup   = "startup-rocky.sh"
       labels    = { env = "prod", os = "rocky10" }
     }
   }
@@ -65,6 +68,7 @@ resource "google_compute_instance" "this" {
 
   metadata = {
     enable-oslogin = "TRUE"
+    startup-script = file("${path.module}/scripts/${each.value.startup}")
   }
 
   labels = each.value.labels

@@ -93,4 +93,18 @@ resource "google_compute_firewall" "inter_subnet_ping" {
   source_ranges      = ["10.10.0.0/24", "10.20.0.0/24", "10.30.0.0/24"]
   destination_ranges = ["10.10.0.0/24", "10.20.0.0/24", "10.30.0.0/24"]
 }
+resource "google_compute_firewall" "inter_subnet_http" {
+  name    = "subnets-to-subnets-http"
+  network = google_compute_network.vpc_network.name
+
+  allow {
+    protocol = "icmp"
+  }
+  allow {
+    protocol = "tcp"
+    ports    = ["80"]
+  }
+  source_ranges      = ["10.10.0.0/24", "10.20.0.0/24", "10.30.0.0/24"]
+  destination_ranges = ["10.10.0.0/24", "10.20.0.0/24", "10.30.0.0/24"]
+}
 # ---------- FIREWALL ----------
