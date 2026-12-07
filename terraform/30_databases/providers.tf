@@ -1,8 +1,13 @@
 locals {
   env = "prod"
 }
-# https://registry.terraform.io/providers/hashicorp/google/latest/docs/
 terraform {
+
+  backend "gcs" {
+    bucket = "gcp-learning-517007-prod-terraform-state-bucket"
+    prefix = "30_databases"
+  }
+
   required_providers {
     google = {
       source  = "hashicorp/google"
