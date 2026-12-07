@@ -1,6 +1,6 @@
 ```bash
 # --- variables ---
-export PROJECT_ID=gcp-learning
+export PROJECT_ID=gcp-learning-517007
 export SA_NAME=terraform
 export SA_EMAIL=${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com
 export ME=$(gcloud config get account)
@@ -23,9 +23,15 @@ gcloud iam service-accounts add-iam-policy-binding $SA_EMAIL \
   --member="user:$ME" --role="roles/iam.serviceAccountTokenCreator" \
   --project=$PROJECT_ID
 
+# --- allow peering role ---
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:$SA_EMAIL" \
+  --role="roles/servicenetworking.networksAdmin"
+
 # --- ADC: credentials for Terraform (you log in as yourself) ---
 gcloud auth application-default login
 gcloud auth application-default set-quota-project $PROJECT_ID
+
 
 # --- test: run a command as the SA ---
 gcloud compute networks list --project=$PROJECT_ID \

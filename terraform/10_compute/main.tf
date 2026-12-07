@@ -30,6 +30,12 @@ locals {
   }
 }
 
+data "google_compute_subnetwork" "this" {
+  for_each = local.instances
+  name     = "${local.env}-${each.value.subnet}"
+  region   = each.value.region
+}
+
 resource "google_compute_instance" "this" {
   for_each                  = local.instances
   name                      = each.key
@@ -45,7 +51,7 @@ resource "google_compute_instance" "this" {
     }
   }
   network_interface {
-    subnetwork = google_compute_subnetwork.this[each.value.subnet].id
+    subnetwork = data.google_compute_subnetwork.this[each.key].id
     network_ip = each.value.ipv4_ip
   }
 
