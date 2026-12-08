@@ -9,6 +9,10 @@ Learning project for GCP (coming from AWS). All infra in Terraform, deployed and
 xvfb-run -a drawio -x -f png -o ./docs/assets/gcp-learning.png gcp-learning.drawio --no-sandbox --disable-gpu
 ```
 
+## TODO
+- [] Create Jump Server with public access
+- [] Update diagram, GKE subnet and placement
+
 ## Used Providers Documentation
 
 ### <img src="https://cdn.simpleicons.org/googlecloud" width="20"> hashicorp/google
