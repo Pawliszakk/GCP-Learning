@@ -15,6 +15,7 @@ locals {
     router-euwest3    = { region = "europe-west3", nat = "nat-euwest3" }
   }
 }
+# ---------- SUBNETS ----------
 
 resource "google_compute_subnetwork" "this" {
   for_each      = local.subnets
@@ -23,6 +24,26 @@ resource "google_compute_subnetwork" "this" {
   ip_cidr_range = each.value.cidr
   network       = google_compute_network.vpc_network.id
 }
+
+# ---------- GKE ----------
+resource "google_compute_subnetwork" "gke-subnet" {
+  name          = "${local.env}-sn-net-gke-eucentral2"
+  region        = "europe-central2"
+  ip_cidr_range = "10.0.0.0/24"
+  network       = google_compute_network.vpc_network.id
+
+  secondary_ip_range {
+    range_name    = "${local.env}-gke-pods"
+    ip_cidr_range = "10.100.0.0/16"
+  }
+  secondary_ip_range {
+    range_name    = "${local.env}-gke-services"
+    ip_cidr_range = "10.101.0.0/20"
+  }
+}
+# ---------- GKE ----------
+
+# ---------- SUBNETS ----------
 
 resource "google_compute_router" "this" {
   for_each = local.routers
