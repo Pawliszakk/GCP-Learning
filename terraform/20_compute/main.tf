@@ -13,7 +13,7 @@ locals {
     prod-rocky-euc2-02 = {
       disk_size = 20,
       region    = "europe-central2"
-      zone      = "europe-central2-a",
+      zone      = "europe-central2-b",
       subnet    = "sn-net-eucentral2"
       image     = "rocky-linux-cloud/rocky-linux-10-optimized-gcp",
       ipv4_ip   = "10.10.0.20",
@@ -33,7 +33,7 @@ locals {
     prod-ubuntu-euw1-02 = {
       disk_size = 10,
       region    = "europe-west1"
-      zone      = "europe-west1-b",
+      zone      = "europe-west1-c",
       subnet    = "sn-net-euwest1"
       image     = "ubuntu-os-cloud/ubuntu-2604-lts-amd64",
       ipv4_ip   = "10.20.0.20",
@@ -53,7 +53,7 @@ locals {
     prod-rocky-euw3-02 = {
       disk_size = 20,
       region    = "europe-west3"
-      zone      = "europe-west3-c",
+      zone      = "europe-west3-b",
       subnet    = "sn-net-euwest3"
       image     = "rocky-linux-cloud/rocky-linux-10-optimized-gcp",
       ipv4_ip   = "10.30.0.20",

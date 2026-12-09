@@ -12,6 +12,7 @@ resource "google_sql_database_instance" "postgres_master" {
   database_version = "POSTGRES_18"
 
   settings {
+    edition   = "ENTERPRISE"
     disk_size = 10
     tier      = "db-g1-small"
     ip_configuration {
