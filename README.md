@@ -11,7 +11,7 @@ xvfb-run -a drawio -x -f png -o ./docs/assets/gcp-learning.png gcp-learning.draw
 
 ## TODO
 - [] Create Jump Server with public access
-- [] Update diagram, GKE subnet and placement
+
 
 ## Used Providers Documentation
 
