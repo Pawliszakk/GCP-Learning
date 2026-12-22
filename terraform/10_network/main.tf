@@ -128,4 +128,15 @@ resource "google_compute_firewall" "inter_subnet_http" {
   source_ranges      = ["10.10.0.0/24", "10.20.0.0/24", "10.30.0.0/24"]
   destination_ranges = ["10.10.0.0/24", "10.20.0.0/24", "10.30.0.0/24"]
 }
+resource "google_compute_firewall" "opensearch_communication" {
+  name    = "opensearch-dashboard-to-opensearch"
+  network = google_compute_network.vpc_network.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["9200"]
+  }
+  source_ranges      = ["10.10.0.10/32"]
+  destination_ranges = ["10.10.0.20/32"]
+}
 # ---------- FIREWALL ----------
