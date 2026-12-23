@@ -6,6 +6,11 @@ Learning project for GCP (coming from AWS). All infra in Terraform, deployed and
 ![Diagram](./docs/assets/gcp-learning.png)
 ```bash
 # To update diagram in readme, run this command.
+
+# macOS
+/Applications/draw.io.app/Contents/MacOS/draw.io -x -f png -o ./docs/assets/gcp-learning.png gcp-learning.drawio
+
+# Linux
 xvfb-run -a drawio -x -f png -o ./docs/assets/gcp-learning.png gcp-learning.drawio --no-sandbox --disable-gpu
 ```
 
