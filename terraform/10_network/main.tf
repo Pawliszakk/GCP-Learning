@@ -139,4 +139,16 @@ resource "google_compute_firewall" "opensearch_communication" {
   source_ranges      = ["10.10.0.10/32"]
   destination_ranges = ["10.10.0.20/32"]
 }
+
+resource "google_compute_firewall" "iap_to_dashboards" {
+  name    = "iap-to-opensearch-dashboards"
+  network = google_compute_network.vpc_network.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["5601"]
+  }
+  source_ranges      = ["35.235.240.0/20"]
+  destination_ranges = ["10.10.0.10/32"]
+}
 # ---------- FIREWALL ----------
