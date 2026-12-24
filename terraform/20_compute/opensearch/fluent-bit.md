@@ -1,0 +1,57 @@
+### Fluent Bit Quadlet
+```bash
+cat > /etc/containers/systemd/fluent-bit.container <<'EOF'
+[Unit]
+Description=Fluent Bit
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=fluent-bit
+Image=docker.io/fluent/fluent-bit:5.2.2
+Entrypoint=/fluent-bit/bin/fluent-bit
+Exec=-c /fluent-bit/etc/fluent-bit.conf
+Volume=/etc/fluent-bit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+Volume=/run/log/journal:/run/log/journal:ro
+Volume=/etc/machine-id:/etc/machine-id:ro
+SecurityLabelDisable=true
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+```
+
+### Fluent Bit config & Enable & test
+```bash
+mkdir -p /etc/fluent-bit
+cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
+[SERVICE]
+    Flush             5
+
+[INPUT]
+    Name              systemd
+    Tag               journal
+    Path              /run/log/journal
+    Read_From_Tail    On
+
+[OUTPUT]
+    Name              opensearch
+    Match             *
+    Host              10.10.0.20
+    Port              9200
+    HTTP_User         admin
+    HTTP_Passwd       TWOJE_HASLO
+    tls               On
+    tls.verify        Off
+    Logstash_Format   On
+    Logstash_Prefix   rocky-logs
+    Suppress_Type_Name On
+EOF
+chmod 600 /etc/fluent-bit/fluent-bit.conf
+systemctl daemon-reload
+systemctl start fluent-bit
+logger "Test From Rocky"
+```
