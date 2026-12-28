@@ -54,7 +54,6 @@ systemctl start opensearch
 
 ```bash
 mkdir -p /etc/fluent-bit /var/lib/fluent-bit
-
 cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
 [SERVICE]
     Flush             5
@@ -65,6 +64,7 @@ cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
     Path              /var/log/journal
     DB                /var/lib/fluent-bit/journal.db
     Read_From_Tail    On
+    Strip_Underscores On
 
 [OUTPUT]
     Name              opensearch

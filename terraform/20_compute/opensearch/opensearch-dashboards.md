@@ -1,4 +1,10 @@
 ```bash
+cat > /etc/sysctl.d/99-opensearch-dashboards.conf <<'EOF'
+net.ipv4.ip_forward=1
+EOF
+sysctl --system
+```
+```bash
 cat > /etc/containers/systemd/opensearch-dashboards.container << 'EOF'
 [Unit]
 Description=OpenSearch Dashboards

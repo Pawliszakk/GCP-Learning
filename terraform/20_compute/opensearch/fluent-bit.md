@@ -12,6 +12,7 @@ Image=docker.io/fluent/fluent-bit:5.2.2
 Entrypoint=/fluent-bit/bin/fluent-bit
 Exec=-c /fluent-bit/etc/fluent-bit.conf
 Volume=/etc/fluent-bit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+Volume=/var/lib/fluent-bit:/var/lib/fluent-bit
 Volume=/run/log/journal:/run/log/journal:ro
 Volume=/etc/machine-id:/etc/machine-id:ro
 SecurityLabelDisable=true
@@ -27,6 +28,7 @@ EOF
 ### Fluent Bit config & Enable & test
 ```bash
 mkdir -p /etc/fluent-bit
+mkdir -p /etc/fluent-bit /var/lib/fluent-bit
 cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
 [SERVICE]
     Flush             5
@@ -36,6 +38,8 @@ cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
     Tag               journal
     Path              /run/log/journal
     Read_From_Tail    On
+    DB                /var/lib/fluent-bit/journal.db
+    Strip_Underscores On
 
 [OUTPUT]
     Name              opensearch
