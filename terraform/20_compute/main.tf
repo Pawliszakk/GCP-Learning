@@ -8,18 +8,40 @@ locals {
       machine_type = "e2-medium",
       image        = "rocky-linux-cloud/rocky-linux-10-optimized-gcp",
       ipv4_ip      = "10.10.0.10",
-      startup      = "startup-rocky.sh"
+      startup      = "startup-opensearch-dashboards.sh"
       labels       = { env = "prod", os = "rocky10" }
     }
     prod-ubuntu-waw-02 = {
-      disk_size    = 70,
+      disk_size    = 30,
       region       = "europe-central2"
       zone         = "europe-central2-b",
       subnet       = "sn-net-eucentral2",
       machine_type = "e2-standard-2",
       image        = "ubuntu-os-cloud/ubuntu-2604-lts-amd64",
       ipv4_ip      = "10.10.0.20",
-      startup      = "startup-ubuntu.sh"
+      startup      = "startup-opensearch-02.sh"
+      labels       = { env = "prod", os = "ubuntu26" }
+    }
+    prod-ubuntu-waw-03 = {
+      disk_size    = 30,
+      region       = "europe-central2"
+      zone         = "europe-central2-a",
+      subnet       = "sn-net-eucentral2",
+      machine_type = "e2-standard-2",
+      image        = "ubuntu-os-cloud/ubuntu-2604-lts-amd64",
+      ipv4_ip      = "10.10.0.30",
+      startup      = "startup-opensearch-03.sh"
+      labels       = { env = "prod", os = "ubuntu26" }
+    }
+    prod-ubuntu-waw-04 = {
+      disk_size    = 30,
+      region       = "europe-central2"
+      zone         = "europe-central2-c",
+      subnet       = "sn-net-eucentral2",
+      machine_type = "e2-standard-2",
+      image        = "ubuntu-os-cloud/ubuntu-2604-lts-amd64",
+      ipv4_ip      = "10.10.0.40",
+      startup      = "startup-opensearch-04.sh"
       labels       = { env = "prod", os = "ubuntu26" }
     }
     prod-ubuntu-bel-01 = {

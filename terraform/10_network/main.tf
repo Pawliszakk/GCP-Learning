@@ -136,8 +136,32 @@ resource "google_compute_firewall" "opensearch_communication" {
     protocol = "tcp"
     ports    = ["9200"]
   }
-  source_ranges      = ["10.10.0.10/32"]
-  destination_ranges = ["10.10.0.20/32"]
+  source_ranges = ["10.10.0.10/32"]
+  destination_ranges = ["10.10.0.20/32", "10.10.0.30/32", "10.10.0.40/32"]
+}
+
+resource "google_compute_firewall" "opensearch_cluster" {
+  name    = "opensearch-cluster-transport"
+  network = google_compute_network.vpc_network.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["9300"]
+  }
+  source_ranges      = ["10.10.0.20/32", "10.10.0.30/32", "10.10.0.40/32"]
+  destination_ranges = ["10.10.0.20/32", "10.10.0.30/32", "10.10.0.40/32"]
+}
+
+resource "google_compute_firewall" "remote_subnets_to_opensearch" {
+  name    = "bel-fra-subnets-to-opensearch"
+  network = google_compute_network.vpc_network.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["9200"]
+  }
+  source_ranges      = ["10.20.0.0/24", "10.30.0.0/24"]
+  destination_ranges = ["10.10.0.20/32", "10.10.0.30/32", "10.10.0.40/32"]
 }
 
 resource "google_compute_firewall" "iap_to_dashboards" {
@@ -151,4 +175,17 @@ resource "google_compute_firewall" "iap_to_dashboards" {
   source_ranges      = ["35.235.240.0/20"]
   destination_ranges = ["10.10.0.10/32"]
 }
+
+resource "google_compute_firewall" "gke_pods_to_opensearch" {
+  name    = "gke-pods-to-opensearch"
+  network = google_compute_network.vpc_network.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["9200"]
+  }
+  source_ranges      = ["10.100.0.0/16"]
+  destination_ranges = ["10.10.0.20/32"]
+}
+
 # ---------- FIREWALL ----------

@@ -1,0 +1,61 @@
+env:
+  - name: OPENSEARCH_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: opensearch-creds
+        key: password
+
+tolerations:
+  - operator: Exists
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+
+daemonSetVolumes:
+  - name: varlog
+    hostPath:
+      path: /var/log
+
+daemonSetVolumeMounts:
+  - name: varlog
+    mountPath: /var/log
+
+config:
+  inputs: |
+    [INPUT]
+        Name               tail
+        Tag                kube.*
+        Path               /var/log/containers/*.log
+        Exclude_Path       /var/log/containers/*_logging_*.log,/var/log/containers/*_kube-system_*.log,/var/log/containers/*_gke-managed-*.log,/var/log/containers/*_gmp-system_*.log
+        multiline.parser   cri
+        DB                 /var/log/fluent-bit-tail.db
+        Read_from_Head     On
+        Mem_Buf_Limit      10MB
+        Skip_Long_Lines    On
+
+  filters: |
+    [FILTER]
+        Name               kubernetes
+        Match              kube.*
+        Merge_Log          On
+        Keep_Log           Off
+
+  outputs: |
+    [OUTPUT]
+        Name               opensearch
+        Match              kube.*
+        Host               10.10.0.20
+        Port               9200
+        HTTP_User          admin
+        HTTP_Passwd        ${OPENSEARCH_PASSWORD}
+        tls                On
+        tls.verify         Off
+        Logstash_Format    On
+        Logstash_Prefix    gke-logs
+        Replace_Dots       On
+        Suppress_Type_Name On
+        Trace_Error        On

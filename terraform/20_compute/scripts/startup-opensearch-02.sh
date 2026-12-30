@@ -1,23 +1,28 @@
-```bash
+#!/bin/bash
+# Startup script for Ubuntu: OpenSearch node prod-ubuntu-waw-02 (10.10.0.20, europe-central2-b) + Fluent Bit as quadlets.
+# Runs on every boot, so every step must be safe to repeat.
+set -euo pipefail
+
+# --- podman ---
+if ! command -v podman >/dev/null 2>&1; then
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update
+  apt-get install -y podman
+fi
+
+# --- kernel ---
 cat > /etc/sysctl.d/99-opensearch.conf <<'EOF'
 vm.max_map_count=262144
 net.ipv4.ip_forward=1
 EOF
 sysctl --system
-```
 
-
-```bash
+# --- directories ---
 mkdir -p /srv/opensearch/data && chown 1000:1000 /srv/opensearch/data
-```
+mkdir -p /etc/containers/systemd /etc/fluent-bit /var/lib/fluent-bit
 
-
-```bash
-read -rs PASS && printf '%s' "$PASS" | podman secret create opensearch-admin-pass - && unset PASS
-```
-
-```bash
-cat > /etc/containers/systemd/opensearch.network << 'EOF'
+# --- OpenSearch ---
+cat > /etc/containers/systemd/opensearch.network <<'EOF'
 [Network]
 EOF
 
@@ -32,12 +37,23 @@ ContainerName=opensearch
 HostName=prod-ubuntu-waw-02
 Image=docker.io/opensearchproject/opensearch:3.10.1
 Network=opensearch.network
-Environment=discovery.type=single-node
+
+# cluster
 Environment=cluster.name=lab-opensearch
+Environment=node.name=prod-ubuntu-waw-02
+Environment=network.publish_host=10.10.0.20
+Environment=discovery.seed_hosts=10.10.0.20,10.10.0.30,10.10.0.40
+# used only when this node has empty data (first cluster bootstrap), ignored otherwise
+Environment=cluster.initial_cluster_manager_nodes=prod-ubuntu-waw-02
+# zone awareness
+Environment=node.attr.zone=europe-central2-b
+Environment=cluster.routing.allocation.awareness.attributes=zone
+
 Environment="OPENSEARCH_JAVA_OPTS=-Xms4g -Xmx4g"
-Secret=opensearch-admin-pass,type=env,target=OPENSEARCH_INITIAL_ADMIN_PASSWORD
+Environment="OPENSEARCH_INITIAL_ADMIN_PASSWORD=ExamplePassword123!@#"
 Volume=/srv/opensearch/data:/usr/share/opensearch/data
 PublishPort=9200:9200
+PublishPort=9300:9300
 Ulimit=nofile=65536:65536
 
 [Service]
@@ -48,12 +64,7 @@ TimeoutStartSec=300
 WantedBy=multi-user.target
 EOF
 
-systemctl daemon-reload
-systemctl start opensearch
-```
-
-```bash
-mkdir -p /etc/fluent-bit /var/lib/fluent-bit
+# --- Fluent Bit ---
 cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
 [SERVICE]
     Flush             5
@@ -72,7 +83,7 @@ cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
     Host              opensearch
     Port              9200
     HTTP_User         admin
-    HTTP_Passwd       TWOJE_HASLO
+    HTTP_Passwd       ExamplePassword123!@#
     tls               On
     tls.verify        Off
     Logstash_Format   On
@@ -104,7 +115,8 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 EOF
+
+# restart, not start: picks up changes if the old units are already running
 systemctl daemon-reload
-systemctl start fluent-bit
-journalctl -u fluent-bit -f
-```
+systemctl restart opensearch.service
+systemctl restart fluent-bit.service
