@@ -1,0 +1,60 @@
+# Jaeger v2, chart jaegertracing/jaeger 4.21.0, storage: OpenSearch on the VMs
+jaeger:
+  extraEnv:
+    - name: OPENSEARCH_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: opensearch-creds
+          key: password
+
+userconfig:
+  extensions:
+    healthcheckv2:
+      use_v2: true
+      http:
+        endpoint: 0.0.0.0:13133
+    jaeger_storage:
+      backends:
+        os:
+          opensearch:
+            server_urls:
+              - https://10.10.0.20:9200
+            auth:
+              basic:
+                username: admin
+                password: "${env:OPENSEARCH_PASSWORD}"
+            tls:
+              insecure_skip_verify: true
+            indices:
+              spans:
+                shards: 1
+                replicas: 1
+              services:
+                shards: 1
+                replicas: 1
+    jaeger_query:
+      storage:
+        traces: os
+
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+  processors:
+    batch: {}
+
+  exporters:
+    jaeger_storage_exporter:
+      trace_storage: os
+
+  service:
+    extensions: [jaeger_storage, jaeger_query, healthcheckv2]
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [batch]
+        exporters: [jaeger_storage_exporter]

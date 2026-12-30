@@ -16,6 +16,7 @@ xvfb-run -a drawio -x -f png -o ./docs/assets/png_gcp-learning.png gcp-learning.
 
 ## TODO
 - [] Create Jump Server with public access
+- [] Create LB for opensearch
 
 
 ## Used Providers Documentation
