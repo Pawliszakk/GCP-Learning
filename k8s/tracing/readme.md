@@ -2,7 +2,7 @@
 
 ## Install
 ```bash
-read -rs PASS && kubectl -n tracing create secret generic opensearch-creds --from-literal=password="$PASS"; unset PASS
+kubectl apply -f k8s/tracing/00_ns.yaml -f k8s/tracing/secret.yaml
 ```
 
 ```bash

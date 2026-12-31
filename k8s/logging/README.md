@@ -6,8 +6,7 @@ helm repo update fluent
 ```
 
 ```bash
-kubectl create namespace logging
-read -rs PASS && kubectl -n logging create secret generic opensearch-creds --from-literal=password="$PASS"; unset PASS
+kubectl apply -f k8s/logging/00-namespace.yaml -f k8s/logging/secret.yaml
 ```
 
 ```bash
