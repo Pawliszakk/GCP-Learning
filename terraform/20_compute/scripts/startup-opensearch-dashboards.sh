@@ -25,7 +25,7 @@ After=network-online.target
 [Container]
 ContainerName=opensearch-dashboards
 Image=docker.io/opensearchproject/opensearch-dashboards:3.10.0
-Environment='OPENSEARCH_HOSTS=["https://10.10.0.20:9200","https://10.10.0.30:9200","https://10.10.0.40:9200"]'
+Environment='OPENSEARCH_HOSTS=["https://10.10.0.100:9200"]'
 PublishPort=5601:5601
 
 [Service]
@@ -82,7 +82,7 @@ cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
 [OUTPUT]
     Name              opensearch
     Match             *
-    Host              10.10.0.20
+    Host              10.10.0.100
     Port              9200
     HTTP_User         admin
     HTTP_Passwd       ExamplePassword123!@#

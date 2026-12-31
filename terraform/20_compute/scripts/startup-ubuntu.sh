@@ -54,7 +54,7 @@ cat > /etc/fluent-bit/fluent-bit.conf <<'EOF'
 [OUTPUT]
     Name              opensearch
     Match             *
-    Host              10.10.0.20
+    Host              10.10.0.100
     Port              9200
     HTTP_User         admin
     HTTP_Passwd       ExamplePassword123!@#

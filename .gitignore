@@ -20,3 +20,9 @@ terraform.rc
 
 .DS_Store
 
+
+# TLS certs
+certs/
+
+# Terraform plan files without .tfplan extension
+**/*-plan

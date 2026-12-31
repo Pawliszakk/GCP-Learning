@@ -43,6 +43,18 @@ resource "google_compute_subnetwork" "gke-subnet" {
 }
 # ---------- GKE ----------
 
+# ---------- ALB ----------
+
+resource "google_compute_subnetwork" "proxy_only" {
+  name          = "${local.env}-proxy-only-euc2"
+  region        = "europe-central2"
+  network       = google_compute_network.vpc_network.name
+  ip_cidr_range = "10.40.0.0/23"
+  purpose       = "REGIONAL_MANAGED_PROXY"
+  role          = "ACTIVE"
+}
+# ---------- ALB ----------
+
 # ---------- SUBNETS ----------
 
 resource "google_compute_router" "this" {
@@ -187,5 +199,14 @@ resource "google_compute_firewall" "gke_pods_to_opensearch" {
   source_ranges      = ["10.100.0.0/16"]
   destination_ranges = ["10.10.0.20/32"]
 }
-
+resource "google_compute_firewall" "alb_to_opensearch" {
+  name    = "${local.env}-alb-to-opensearch"
+  network = google_compute_network.vpc_network.name
+  allow {
+    protocol = "tcp"
+    ports    = ["9200"]
+  }
+  source_ranges      = ["10.40.0.0/23", "35.191.0.0/16", "130.211.0.0/22"]
+  destination_ranges = ["10.10.0.20/32", "10.10.0.30/32", "10.10.0.40/32"]
+}
 # ---------- FIREWALL ----------

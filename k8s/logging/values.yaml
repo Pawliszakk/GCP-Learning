@@ -48,7 +48,7 @@ config:
     [OUTPUT]
         Name               opensearch
         Match              kube.*
-        Host               10.10.0.20
+        Host               10.10.0.100
         Port               9200
         HTTP_User          admin
         HTTP_Passwd        ${OPENSEARCH_PASSWORD}
